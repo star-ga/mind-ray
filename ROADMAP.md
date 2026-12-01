@@ -32,3 +32,11 @@ Review sign convention, coordinates, step safety factors, Lipschitz bounds, hit/
 ## Hadwiger 3D geometric proof reconstruction (2026-11-30)
 
 Status: BACKLOG / NOT_RUN. Source: recent research; pin exact revision, statements and rights before reuse. Investigate 3D convex visibility and directional illumination as a separate geometry benchmark; do not replace existing CPU/GPU parity priority. For convex mesh fixtures implement support-plane tests, silhouettes, direction selection and strict visibility margins; verify entire facets or certified continuous coverage rather than sampled vertices alone. Compare against brute-force direction search and existing ray intersection baseline with identical scenes, runtime, memory, coverage and CPU/GPU canonical outputs. Include cube, sphere approximations, tangent rays and nonconvex rejection. The existence theorem is not a finite-sensor placement algorithm.
+
+## Verified native computation and research quality (2026-11-30)
+
+Status: BACKLOG / NOT_RUN — actionable queued work. On an authorized local CLI roadmap pass, inspect HEAD, implement/test earliest eligible owned tasks, record evidence and commit; NOT_RUN alone never blocks work. Record exact prerequisites and continue eligible independent tasks. Existing priorities, rights, budget and owner gates prevail. No implementation or training launched by this documentation update.
+
+Owned work: Standalone visualization of numerical computation, synthetic activation traces and deterministic replay; no proprietary model data or private dependencies.
+
+Acceptance: pinned fixtures, independent reference, matched budgets where applicable, negative tests, explicit unsupported outcomes; preserve required license notices and confidentiality. No duplicate subsystem or promotion without existing gates.
