@@ -40,3 +40,9 @@ Status: BACKLOG / NOT_RUN. Existing priorities, rights, budget and owner gates p
 Owned work: Standalone visualization of numerical computation, synthetic activation traces and deterministic replay; no proprietary model data or private dependencies.
 
 Acceptance: pinned fixtures, independent reference, matched budgets where applicable, negative tests, explicit unsupported outcomes; preserve required license notices and confidentiality. No duplicate subsystem or promotion without existing gates.
+
+## PCG-RAY — 2026-12-01
+
+Extend existing deterministic path tracing and standalone synthetic visualization fixtures for joint visual output evaluation. Produce rights-cleared paired scene/condition/image fixtures with fixed camera, geometry, material, seed and renderer revision; verify exact replay on admitted substrates, conditional consistency and decode comparison through pinned external artifact interfaces. No model engine, training subsystem or private dependency; distinguish renderer performance from neural generation.
+
+Status: BACKLOG / NOT_RUN — actionable queued work within existing gates. Local CLI: inspect HEAD and existing interfaces, implement/test earliest eligible owned native task (specification only where gated), debug, record commands, fixture/toolchain hashes and actual results, commit. NOT_RUN alone is not a blocker; record exact prerequisite, owner and unblock condition and continue independent eligible tasks. Existing priorities, rights, confidentiality, budget, native requirements and owner/release gates prevail. Default off; no unsupported promotion. Documentation only; no implementation, training, spend or deployment launched.
