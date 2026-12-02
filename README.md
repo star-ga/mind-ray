@@ -7,6 +7,7 @@
 <p align="center">
   A path tracer written in <a href="https://mindlang.dev">MIND</a>, with a separate CUDA kernel and benchmark suite for NVIDIA GPUs.
 </p>
+<p align="center">Developed by STARGA, Inc. (<a href="https://star.ga">https://star.ga</a>)</p>
 
 <p align="center">
   <a href="https://github.com/star-ga/mind-ray/actions/workflows/ci.yml"><img src="https://github.com/star-ga/mind-ray/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
