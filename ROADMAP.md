@@ -46,3 +46,39 @@ Acceptance: pinned fixtures, independent reference, matched budgets where applic
 Extend existing deterministic path tracing and standalone synthetic visualization fixtures for joint visual output evaluation. Produce rights-cleared paired scene/condition/image fixtures with fixed camera, geometry, material, seed and renderer revision; verify exact replay on admitted substrates, conditional consistency and decode comparison through pinned external artifact interfaces. No model engine, training subsystem or private dependency; distinguish renderer performance from neural generation.
 
 Status: Proposed; implementation and validation pending. Existing technical and release requirements remain in force.
+
+## Float policy, parallel pixel loops and benchmark controls (2026-12-01)
+
+Status: Proposed; implementation and validation pending.
+
+Based on recent research. Documentation only. No code of this section exists. No performance claim. The existing items above keep their priority. The renderer keeps its random generator and its image hash function, because the recorded image hashes pin both. An image hash counts as the same on CPU (x86-64 and AArch64), GPU, TPU and NPU only when a run record exists for that substrate. A substrate with no run record has the state UNVERIFIED. This repository has no TPU path and no NPU path today. No result carries the name NPU unless an NPU path computed it.
+
+### GPU image hashes under the float policy (2026-12-01)
+
+Status: Proposed; implementation and validation pending.
+
+It follows item 1 above and the entry "Float fusion policy and bit-equal function versions (2026-12-01)" of the compiler roadmap (2026-12-01).
+
+Owned work: the GPU build of the renderer comes from the MIND source. It uses no fused multiply-add unless the source calls the named fused operation. No estimate instruction enters the square root, which stays the fixed-iteration solve of the source. Each cast between integer and float follows the cells of the compiler entry "One normative table of integer, conversion and evaluation-order results (2026-12-01)". Each substrate gets one run record: the image hash of each scene at the same arguments.
+
+Acceptance: the GPU build prints the recorded CPU image hash for each of the three scenes at the same arguments. An emitted-code check finds no fused instruction in the program. A copy of the program with one planted fused operation fails that check (positive control). The hashes are equal on CPU (x86-64 and AArch64) and GPU. TPU and NPU stay UNVERIFIED until a run record exists. The hand-written reference kernel is outside this entry and stays labelled as a reference.
+
+### Pixel chunks on the parallel loop (2026-12-01)
+
+Status: Proposed; implementation and validation pending.
+
+It follows the entry "Value-deterministic parallel loops on native threads (2026-12-01)" of the compiler roadmap (2026-12-01) and waits for it.
+
+Owned work: the render loop splits the image into chunks of whole pixels. The chunk size depends on the image size only. The worker count is an input and changes time only. Each chunk owns its work buffers and its generator state. A worker writes only the bytes of its own chunk. The seed of a pixel stays a function of its position and the run seed, so no pixel reads the result of another pixel. The program computes the image hash after the loop, over the whole image in pixel order. No environment value and no hardware probe enters a result.
+
+Acceptance: the image bytes are equal for 1, 2, 3 and 4 workers. They are also equal for the logical processor count and for a count above the number of chunks. A run with injected delays gives the same bytes. A variant that shares the generator state between two chunks fails the test (positive control). The recorded image hashes do not change. A device build uses no host thread and its hashes are those of the entry above.
+
+### Benchmark honesty on the measurement controls (2026-12-01)
+
+Status: Proposed; implementation and validation pending.
+
+It follows item 3 above and the entry "Measurement controls for performance gates (2026-12-01)" of the compiler roadmap (2026-12-01).
+
+Owned work: the benchmark scripts and the benchmark contract of this repository take the measurement controls of that compiler entry. Each label names its statistic, its sample count, its tier and the build flags. The rule that numbers of different tiers are never compared stays. Each timed row prints the image hash, and a row with a different hash is void.
+
+Acceptance: a control of one image against itself gives an interval that contains 1.00. A planted slow-down fails the gate. No performance claim comes from a run with a failed control. A published number from a run that did not follow these controls carries that label.
