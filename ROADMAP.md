@@ -82,3 +82,12 @@ It follows item 3 above and the entry "Measurement controls for performance gate
 Owned work: the benchmark scripts and the benchmark contract of this repository take the measurement controls of that compiler entry. Each label names its statistic, its sample count, its tier and the build flags. The rule that numbers of different tiers are never compared stays. Each timed row prints the image hash, and a row with a different hash is void.
 
 Acceptance: a control of one image against itself gives an interval that contains 1.00. A planted slow-down fails the gate. No performance claim comes from a run with a failed control. A published number from a run that did not follow these controls carries that label.
+
+
+## Native RISC-V RV64/RVV qualification (2026-12-04)
+
+Status: BACKLOG / NOT_RUN. All new implementation, tests and tooling in Pure MIND; compiler gaps are prerequisites. Existing gates prevail; no procurement or deployment authorized.
+
+- [ ] Consume shared compiler/runtime RVV vectorization for ray intersections, traversal, shading and pixel batches; no handwritten foreign backend.
+- [ ] Preserve sampling order, seeds and strict arithmetic profile; qualify tails and masked rays across VLENs. Gate each scene against existing CPU image hashes for exact profiles, and separately label any approved bounded-error profile.
+- [ ] Compare matched image quality, rays/s, latency and energy on actual RISC-V hardware; retain scalar fallback. Compiler/runtime own ISA support; mind-lab owns cross-substrate campaigns.
