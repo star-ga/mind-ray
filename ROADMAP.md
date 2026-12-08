@@ -29,24 +29,6 @@ Review sign convention, coordinates, step safety factors, Lipschitz bounds, hit/
 
 **Evaluation gate:** compare rays and images with independent analytic references and current renderer; record miss-rate, boundary error, steps, throughput and deterministic image fixtures. GPU experiments require MIND-generated GPU compilation, proven provenance and separate numerical qualification; do not present hand-written CUDA benchmark numbers as MIND compiler results. Only then decide whether to implement the optional feature, without modifying the compiler.
 
-## Hadwiger 3D geometric proof reconstruction (2026-11-30)
-
-Based on recent research (verify claims, revision and artifact rights before reproduction). Status: Proposed; implementation and validation pending. Investigate 3D convex visibility and directional illumination as a separate geometry benchmark; do not replace existing CPU/GPU parity priority. For convex mesh fixtures implement support-plane tests, silhouettes, direction selection and strict visibility margins; verify entire facets or certified continuous coverage rather than sampled vertices alone. Compare against brute-force direction search and existing ray intersection baseline with identical scenes, runtime, memory, coverage and CPU/GPU canonical outputs. Include cube, sphere approximations, tangent rays and nonconvex rejection. The existence theorem is not a finite-sensor placement algorithm.
-
-## Verified native computation and research quality (2026-11-30)
-
-Status: Proposed; implementation and validation pending. Existing technical, rights and release requirements remain in force.
-
-Owned work: Standalone visualization of numerical computation, synthetic activation traces and deterministic replay; no proprietary model data or private dependencies.
-
-Acceptance: pinned fixtures, independent reference, matched budgets where applicable, negative tests, explicit unsupported outcomes; preserve required license notices and confidentiality. No duplicate subsystem or promotion without existing gates.
-
-## Deterministic synthetic fixtures for joint visual output evaluation — 2026-12-01
-
-Extend existing deterministic path tracing and standalone synthetic visualization fixtures for joint visual output evaluation. Produce rights-cleared paired scene/condition/image fixtures with fixed camera, geometry, material, seed and renderer revision; verify exact replay on admitted substrates, conditional consistency and decode comparison through pinned external artifact interfaces. No model engine, training subsystem or private dependency; distinguish renderer performance from neural generation.
-
-Status: Proposed; implementation and validation pending. Existing technical and release requirements remain in force.
-
 ## Float policy, parallel pixel loops and benchmark controls (2026-12-01)
 
 Status: Proposed; implementation and validation pending.
