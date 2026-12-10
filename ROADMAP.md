@@ -67,7 +67,7 @@ Acceptance: a control of one image against itself gives an interval that contain
 
 ## Sparse volumetric rendering research (2026-12-09)
 
-Status: BACKLOG / NOT_RUN. Documentation-only proposal for later independent review; default off. Existing ownership, holds, release gates and priorities prevail. Reuse qualified components before adding interfaces; no implementation authorized.
+Status: Proposed; implementation and validation pending. Documentation-only proposal for later independent review; default off. Existing ownership, holds, release gates and priorities prevail. Reuse qualified components before adding interfaces; no implementation authorized.
 
 After the current MIND-source GPU rendering gate, evaluate sparse volume traversal, active-index processing for field updates, narrow-band distance fields and volume/mesh representations alongside current BVH/analytic SDF paths. Keep random-access traversal for rays when appropriate; benchmark coherent/incoherent rays and empty-space skipping, build/update cost, memory and image/reference correctness. Do not assume arbitrary implicit functions are true Euclidean SDFs. MIND source remains authoritative; external kernels are references, not a replacement for native lowering.
 
