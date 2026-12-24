@@ -3,11 +3,11 @@
 #
 # Output: target/release/mind-ray (plus the module library next to it)
 #
-# The public mindc release builds an executable (`--emit binary`) only when the
-# MIND CPU runtime library is installed, which the release archive does not
-# ship. The `--emit cdylib` output needs nothing beyond libc, so the build
-# compiles the renderer as a shared library and links a native executable
-# around its exported `main` with clang. The rendered pixels (and therefore
+# mindc v0.10.2 built an executable (`--emit binary`) only when the MIND CPU
+# runtime library was installed, which the release archive does not ship. The
+# `--emit cdylib` output needs nothing beyond libc, so the build compiles the
+# renderer as a shared library and links a native executable around its
+# exported `main` with clang. The rendered pixels (and therefore
 # the image hashes checked by ./scripts/test.sh) are identical either way.
 
 set -euo pipefail

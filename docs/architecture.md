@@ -40,7 +40,7 @@ stdin config -> build scene table -> for each pixel:
 
 ### Data layout
 
-The released `mindc` v0.10.2 does not lower structs with float fields, so all
+The released `mindc` v0.10.6 does not lower structs with float fields, so all
 state lives in local `f64` values or in raw memory:
 
 | Buffer | Layout |
@@ -64,8 +64,10 @@ scene with the recorded value.
 
 ### Why a single module
 
-`mindc` v0.10.2 also does not pass f64 values across module boundaries, so the
-renderer is one file. The earlier modular design (`vec3`, `ray`, `camera`,
+The renderer was written for `mindc` v0.10.2, which did not pass f64 values
+across module boundaries, so it is one file. `mindc` v0.10.6 passes them, but
+the vector type of a split needs a struct with float fields (see above). The
+earlier modular design (`vec3`, `ray`, `camera`,
 `material`, `hittable`, `scene`, `render`, `io`) is kept in
 `archive/mind-pre-0.10/` as the reference layout for splitting the renderer
 again once released `mindc` supports it.

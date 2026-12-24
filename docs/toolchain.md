@@ -4,7 +4,7 @@
 
 | Tool | Version | Why |
 |------|---------|-----|
-| `mindc` | v0.10.4 (pinned in `scripts/get_mindc.*`) | Type-checks and compiles `src/main.mind` |
+| `mindc` | v0.10.6 (pinned in `scripts/get_mindc.*`) | Type-checks and compiles `src/main.mind` |
 | `mlir-opt`, `mlir-translate` | LLVM/MLIR 18 or 20 tested; CI uses 20 | `mindc build` lowers MIND through MLIR |
 | `clang` | same LLVM install | Links the native executable |
 | `python3` | any 3.x | Optional: `scripts/ppm_to_png.py` |
@@ -38,13 +38,13 @@ distribution does not ship `mlir-opt`, build under WSL with the `.sh` scripts.
 `scripts/build.sh` uses, in order: `$MINDC`, `./toolchain/mindc`, then `mindc`
 on `PATH`.
 
-The public `mindc` release emits an executable directly only when the MIND
-CPU runtime library is installed, which the release archive does not include
-(`error[build]: MIND runtime not found for backend 'cpu'`). `scripts/build.sh`
-therefore builds the renderer with `--emit cdylib` (needs only libc) and links
+`scripts/build.sh` builds the renderer with `--emit cdylib` (needs only libc)
+and links
 `target/release/mind-ray` around the module's exported `main` with `clang`;
-the executable loads `libmind-ray.so` from its own directory. The output is
-bit-identical, so the recorded hashes are unchanged.
+the executable loads `libmind-ray.so` from its own directory. `mindc` v0.10.6
+also emits the executable directly (`mindc build --release`), and that
+executable gives the same image hash. With v0.10.2 this needed the MIND CPU
+runtime library, which the release archive does not include.
 
 ### Build, run, test
 
@@ -58,7 +58,7 @@ bit-identical, so the recorded hashes are unchanged.
 
 | Message | Fix |
 |---------|-----|
-| `MIND runtime not found for backend 'cpu'` | You ran `mindc build` without `--emit cdylib`; use `./scripts/build.sh` |
+| `MIND runtime not found for backend 'cpu'` | `mindc` v0.10.2; install the pinned release with `./scripts/get_mindc.sh` |
 | `MLIR build failed: ... mlir-opt` not found | Install the MLIR tools and put them on `PATH` (see above) |
 | `fmt::drift` from `mindc check` | Run `mindc fmt src/main.mind` |
 | `FAIL <scene> fnv1a32=...` from `scripts/test.sh` | The renderer output changed; if intended, update the recorded hashes in `scripts/test.sh` |
@@ -88,7 +88,7 @@ that can JIT the embedded PTX.
 
 `.github/workflows/ci.yml` runs two jobs on every push and pull request:
 
-- **mind**: installs LLVM 20 MLIR tools and `mindc` v0.10.4, then runs
+- **mind**: installs LLVM 20 MLIR tools and the pinned `mindc`, then runs
   `./scripts/test.sh` (type-check, build, image hashes).
 - **cuda**: in `nvidia/cuda:13.4.2-devel-ubuntu24.04`, runs
   `./native-cuda/build.sh`.

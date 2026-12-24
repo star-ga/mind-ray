@@ -1,7 +1,7 @@
 // main.mind - MIND-Ray CPU path tracer.
 //
 // A complete, runnable path tracer written in the executable subset of the
-// MIND language that the released `mindc` 0.10.4 compiles to a native binary.
+// MIND language that the released `mindc` 0.10.6 compiles to a native binary.
 //
 //   Scenes:     spheres | cornell | stress   (the presets of the pre-0.10
 //               sources in archive/mind-pre-0.10/scene.mind; spheres adds a
@@ -20,19 +20,20 @@
 //
 // Missing fields fall back to: spheres 320 180 16 4 42.
 //
-// WHY THE CODE IS SHAPED THIS WAY.  The released mindc 0.10.2 lowers f64
+// WHY THE CODE IS SHAPED THIS WAY.  The released mindc 0.10.6 lowers f64
 // scalars, i64 integers, while-loops and raw memory intrinsics, but not
-// structs with float fields, `sqrt`, command-line arguments, or f64 values
-// across a module boundary.  The renderer therefore:
+// structs with float fields.  The renderer therefore:
 //   - keeps vectors as three f64 locals instead of a Vec3 struct;
-//   - stores the scene table as integer thousandths and decodes on load;
+//   - stores the scene table as integer thousandths and decodes on load.
+// Three more choices come from mindc 0.10.2, which also did not lower `sqrt`,
+// command-line arguments or f64 values across a module boundary.  mindc 0.10.6
+// lowers all three on the MLIR backend.  The renderer still:
 //   - computes square roots with a fixed-iteration Newton solve (det_sqrt);
 //   - reads its configuration from stdin instead of argv;
 //   - lives in one module.
 // deferred: would split into vec3/ray/camera/material/scene modules with a
-// Vec3 struct, stdlib sqrt and argv parsing, stubbed because mindc 0.10.2 does
-// not lower float-field structs, `sqrt` or argv on the default backend, nor
-// f64 across module boundaries — upgrade path: re-introduce the module split
+// Vec3 struct, builtin sqrt and argv parsing, stubbed because mindc 0.10.6 does
+// not lower float-field structs — upgrade path: re-introduce the module split
 // once those land in a released mindc; the pre-0.10 module sources are kept
 // under archive/mind-pre-0.10/ as the reference layout.
 //
