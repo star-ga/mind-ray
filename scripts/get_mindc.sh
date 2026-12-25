@@ -9,7 +9,7 @@
 
 set -euo pipefail
 
-MINDC_VERSION="${MINDC_VERSION:-v0.10.6}"
+MINDC_VERSION="${MINDC_VERSION:-v0.10.8}"
 TOOLCHAIN_DIR="./toolchain"
 
 case "$(uname -s)" in

@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/star-ga/mind-ray/actions/workflows/ci.yml"><img src="https://github.com/star-ga/mind-ray/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
-  <a href="https://github.com/star-ga/mind/releases/tag/v0.10.6"><img src="https://img.shields.io/badge/mindc-v0.10.6-7c3aed.svg" alt="mindc v0.10.6"></a>
+  <a href="https://github.com/star-ga/mind/releases/tag/v0.10.8"><img src="https://img.shields.io/badge/mindc-v0.10.8-7c3aed.svg" alt="mindc v0.10.8"></a>
 </p>
 
 ---
@@ -33,7 +33,7 @@ MIND renderer does not call it.
 
 | Component | State | Verified by |
 |-----------|-------|-------------|
-| MIND renderer | Builds with the released `mindc` v0.10.6 and renders all three scenes | CI: `./scripts/test.sh` (type-check, build, exact image hashes) |
+| MIND renderer | Builds with the released `mindc` v0.10.8 and renders all three scenes | CI: `./scripts/test.sh` (type-check, build, exact image hashes) |
 | CUDA kernels | Compile with CUDA 13.4 for `sm_75`, `sm_86`, `sm_89`, `sm_120` (+ PTX) | CI: `./native-cuda/build.sh` in `nvidia/cuda:13.4.2-devel-ubuntu24.04` |
 | CUDA benchmark host | Windows only (`LoadLibrary`) | Manual; results recorded 2026-01-05 (see below) |
 | Pre-0.10 modular MIND sources | Kept for reference, do not compile with current `mindc` | [`archive/mind-pre-0.10/`](archive/mind-pre-0.10/) |

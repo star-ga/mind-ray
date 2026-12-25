@@ -6,7 +6,7 @@
 # verifies it against the published .sha256 file and installs .\toolchain\mindc.exe.
 
 param(
-    [string]$Version = "v0.10.6"
+    [string]$Version = "v0.10.8"
 )
 
 $ErrorActionPreference = "Stop"

@@ -4,7 +4,7 @@
 
 | Tool | Version | Why |
 |------|---------|-----|
-| `mindc` | v0.10.6 (pinned in `scripts/get_mindc.*`) | Type-checks and compiles `src/main.mind` |
+| `mindc` | v0.10.8 (pinned in `scripts/get_mindc.*`) | Type-checks and compiles `src/main.mind` |
 | `mlir-opt`, `mlir-translate` | LLVM/MLIR 18 or 20 tested; CI uses 20 | `mindc build` lowers MIND through MLIR |
 | `clang` | same LLVM install | Links the native executable |
 | `python3` | any 3.x | Optional: `scripts/ppm_to_png.py` |
