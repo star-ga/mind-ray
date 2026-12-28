@@ -25,14 +25,6 @@ Backend used: `[cpu/gpu/auto]`
 
 Fill in comparison data from other renderers using the same scenes and settings.
 
-#### tinypt (CUDA)
-
-| Scene    | Resolution | SPP | Bounces | Time(s) | Rays/sec    | Samples/sec |
-|----------|------------|-----|---------|---------|-------------|-------------|
-| sanity   | 640x360    | 64  | 2       |         |             |             |
-| cornell  | 640x360    | 128 | 4       |         |             |             |
-| stress   | 640x360    | 16  | 2       |         |             |             |
-
 #### Taichi (GPU)
 
 | Scene    | Resolution | SPP | Bounces | Time(s) | Rays/sec    | Samples/sec |

@@ -79,24 +79,6 @@ When comparing Mind Ray to other renderers, ensure:
 
 ## Comparing Against Other Ray Tracers
 
-### tinypt (CUDA)
-
-**Setup:**
-```bash
-git clone https://github.com/tatsy/tinypt.git
-cd tinypt
-mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release
-make
-```
-
-**Run:**
-```bash
-./tinypt --width 640 --height 360 --spp 64 --output cornell.ppm
-```
-
-**Record**: Time, resolution, SPP, device (GPU model)
-
 ### Taichi Ray Tracer
 
 **Setup:**
@@ -241,7 +223,6 @@ Use `bench/results_template.md` to record your findings. Example:
 ### Do Compare ✅
 
 - Mind Ray vs. smallpt (similar feature set)
-- Mind Ray vs. tinypt (both simple path tracers)
 - Mind Ray (CPU) vs. Other renderer (CPU mode)
 - Mind Ray vs. Tutorial implementations
 

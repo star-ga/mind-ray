@@ -3,7 +3,6 @@
 Benchmark Suite for Mind Ray Path Tracer
 
 Compares Mind Ray performance against reference implementations:
-- tinypt CUDA (https://github.com/nicknytko/tinypt-cuda)
 - Taichi Path Tracer
 - CPU baseline
 
